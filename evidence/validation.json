@@ -1,0 +1,214 @@
+[
+  {
+    "test": "D1",
+    "objective": "9 baseline rows; 13 final HCP rows: 10 active, 2 expired, 1 unknown; 5 products",
+    "status": "PASS",
+    "timestamp_utc": "2026-12-22T09:42:24.512523+00:00",
+    "sql": "SELECT COUNT(*) AS total,\n SUM(CASE WHEN is_current=1 AND hcp_sk<>-1 THEN 1 ELSE 0 END) AS active,\n SUM(CASE WHEN is_current=0 THEN 1 ELSE 0 END) AS expired,\n SUM(CASE WHEN hcp_sk=-1 THEN 1 ELSE 0 END) AS unknown_member,\n (SELECT COUNT(*) FROM Dim_Product) AS products,\n SUM(CASE WHEN hcp_sk=-1 OR eff_start_date<'2026-12-06 00:00:00' THEN 1 ELSE 0 END) AS baseline_rows\nFROM Dim_HCP;",
+    "columns": [
+      "total",
+      "active",
+      "expired",
+      "unknown_member",
+      "products",
+      "baseline_rows"
+    ],
+    "actual": [
+      [
+        13,
+        "10",
+        "2",
+        "1",
+        5,
+        "9"
+      ]
+    ],
+    "expected": "(13, 10, 2, 1, 5, 9)"
+  },
+  {
+    "test": "D2",
+    "objective": "Exact territory/status distribution for the supplied source files",
+    "status": "PASS",
+    "timestamp_utc": "2026-12-22T09:42:24.516534+00:00",
+    "sql": "SELECT territory_code, is_current, COUNT(*) AS versions\nFROM Dim_HCP WHERE hcp_sk<>-1\nGROUP BY territory_code,is_current ORDER BY territory_code,is_current;",
+    "columns": [
+      "territory_code",
+      "is_current",
+      "versions"
+    ],
+    "actual": [
+      [
+        "EAST-T1",
+        1,
+        1
+      ],
+      [
+        "NORTH-T1",
+        1,
+        1
+      ],
+      [
+        "SOUTH-T1",
+        0,
+        1
+      ],
+      [
+        "SOUTH-T1",
+        1,
+        1
+      ],
+      [
+        "SOUTH-T2",
+        1,
+        2
+      ],
+      [
+        "SOUTH-T3",
+        1,
+        1
+      ],
+      [
+        "UNASSIGNED",
+        1,
+        1
+      ],
+      [
+        "WEST-T1",
+        0,
+        1
+      ],
+      [
+        "WEST-T1",
+        1,
+        1
+      ],
+      [
+        "WEST-T2",
+        1,
+        2
+      ]
+    ],
+    "expected": "{('EAST-T1', 1): 1, ('NORTH-T1', 1): 1, ('SOUTH-T1', 1): 1, ('SOUTH-T2', 1): 2, ('SOUTH-T3', 1): 1, ('UNASSIGNED', 1): 1, ('WEST-T1', 1): 1, ('WEST-T2', 1): 2, ('SOUTH-T1', 0): 1, ('WEST-T1', 0): 1}"
+  },
+  {
+    "test": "D3",
+    "objective": "No duplicate active provider IDs",
+    "status": "PASS",
+    "timestamp_utc": "2026-12-22T09:42:24.518534+00:00",
+    "sql": "SELECT hcp_id,COUNT(*) AS active_versions\nFROM Dim_HCP WHERE is_current=1 AND hcp_sk<>-1\nGROUP BY hcp_id HAVING COUNT(*)<>1;",
+    "columns": [
+      "hcp_id",
+      "active_versions"
+    ],
+    "actual": [],
+    "expected": "0 violation rows"
+  },
+  {
+    "test": "D4",
+    "objective": "Three expected cleansed current provider records",
+    "status": "PASS",
+    "timestamp_utc": "2026-12-22T09:42:24.520534+00:00",
+    "sql": "SELECT hcp_id,full_name,specialty,clinic_city,territory_code,tier,email\nFROM Dim_HCP\nWHERE is_current=1 AND hcp_id IN ('HCP-001','HCP-002','HCP-004')\nORDER BY hcp_id;",
+    "columns": [
+      "hcp_id",
+      "full_name",
+      "specialty",
+      "clinic_city",
+      "territory_code",
+      "tier",
+      "email"
+    ],
+    "actual": [
+      [
+        "HCP-001",
+        "Dr. Anil Sharma",
+        "CARDIOLOGY",
+        "Chennai",
+        "SOUTH-T3",
+        "Platinum",
+        "anil.sharma@hospital.com"
+      ],
+      [
+        "HCP-002",
+        "Dr. Priya Nair",
+        "ONCOLOGY",
+        "Bengaluru",
+        "SOUTH-T2",
+        "Standard",
+        "not_provided@unknown.com"
+      ],
+      [
+        "HCP-004",
+        "Dr. Kavita Iyer",
+        "PULMONOLOGY",
+        "Hyderabad",
+        "UNASSIGNED",
+        "Bronze",
+        "kavita.iyer@clinic.in"
+      ]
+    ],
+    "expected": "[('HCP-001', 'Dr. Anil Sharma', 'CARDIOLOGY', 'Chennai', 'SOUTH-T3', 'Platinum', 'anil.sharma@hospital.com'), ('HCP-002', 'Dr. Priya Nair', 'ONCOLOGY', 'Bengaluru', 'SOUTH-T2', 'Standard', 'not_provided@unknown.com'), ('HCP-004', 'Dr. Kavita Iyer', 'PULMONOLOGY', 'Hyderabad', 'UNASSIGNED', 'Bronze', 'kavita.iyer@clinic.in')]"
+  },
+  {
+    "test": "D5",
+    "objective": "No mandatory-field or format violations",
+    "status": "PASS",
+    "timestamp_utc": "2026-12-22T09:42:24.548733+00:00",
+    "sql": "SELECT 'HCP' AS entity, CAST(hcp_sk AS CHAR) AS record_key\nFROM Dim_HCP\nWHERE hcp_id IS NULL OR trim(hcp_id)='' OR npi IS NULL OR trim(npi)='' OR BINARY npi<>BINARY upper(npi)\n OR full_name IS NULL OR trim(full_name)='' OR specialty IS NULL OR trim(specialty)=''\n OR BINARY specialty<>BINARY upper(specialty) OR clinic_city IS NULL OR trim(clinic_city)=''\n OR territory_code IS NULL OR trim(territory_code)='' OR BINARY territory_code<>BINARY upper(territory_code)\n OR tier IS NULL OR trim(tier)='' OR email IS NULL\n OR email NOT REGEXP '^[^[:space:]@]+@[^[:space:]@.]+([.][^[:space:]@.]+)+$'\n OR instr(email,'@')<2\n OR instr(substr(email,instr(email,'@')+1),'.')<2 OR instr(email,' ')>0 OR BINARY email<>BINARY lower(email)\n OR eff_start_date>eff_end_date OR (is_current=1 AND eff_end_date<>'9999-12-31 23:59:59')\nUNION ALL\nSELECT 'Product',product_id FROM Dim_Product\nWHERE brand_name IS NULL OR trim(brand_name)='' OR therapeutic_area IS NULL\n OR trim(therapeutic_area)='' OR BINARY therapeutic_area<>BINARY upper(therapeutic_area)\n OR unit_price<=0 OR rebate_pct IS NULL OR rebate_pct NOT BETWEEN 0 AND 100\n OR launch_year<>CAST(substr(launch_date,1,4) AS SIGNED);",
+    "columns": [
+      "entity",
+      "record_key"
+    ],
+    "actual": [],
+    "expected": "0 violation rows"
+  },
+  {
+    "test": "F1",
+    "objective": "Band totals match independent CSV-derived calculations",
+    "status": "PASS",
+    "timestamp_utc": "2026-12-22T09:42:24.556728+00:00",
+    "sql": "SELECT CASE WHEN net_sales_amt<1000 THEN '<1K'\n            WHEN net_sales_amt<=3000 THEN '1K-3K' ELSE '>3K' END AS band,\n COUNT(*) AS transactions,SUM(trx_qty) AS trx_qty,SUM(nrx_qty) AS nrx_qty,\n ROUND(SUM(gross_sales_amt),2) AS gross_sales,\n ROUND(SUM(discount_amt),2) AS discount,\n ROUND(SUM(net_sales_amt),2) AS net_sales\nFROM Fact_Rx_Sales GROUP BY band ORDER BY band;",
+    "columns": [
+      "band",
+      "transactions",
+      "trx_qty",
+      "nrx_qty",
+      "gross_sales",
+      "discount",
+      "net_sales"
+    ],
+    "actual": [
+      [
+        ">3K",
+        3,
+        "50",
+        "13",
+        "13260.00",
+        "1821.00",
+        "11439.00"
+      ],
+      [
+        "1K-3K",
+        8,
+        "149",
+        "41",
+        "14080.00",
+        "1215.05",
+        "12864.95"
+      ]
+    ],
+    "expected": "{'1K-3K': (8, 149, 41, Decimal('14080.00'), Decimal('1215.05'), Decimal('12864.95')), '>3K': (3, 50, 13, Decimal('13260.00'), Decimal('1821.00'), Decimal('11439.00'))}"
+  },
+  {
+    "test": "F2",
+    "objective": "No orphan FKs or invalid date matches; specified Rx mappings correct",
+    "status": "PASS",
+    "timestamp_utc": "2026-12-22T09:42:24.562265+00:00",
+    "sql": "WITH expected(rx_id,hcp_id,territory,tier) AS (\n SELECT 'RX-1001','HCP-001','SOUTH-T1','Gold'\n UNION ALL SELECT 'RX-1009','HCP-001','SOUTH-T3','Platinum'\n UNION ALL SELECT 'RX-1011','UNKNOWN','UNASSIGNED','Standard'\n)\nSELECT f.rx_id AS violation FROM Fact_Rx_Sales f\nLEFT JOIN Dim_HCP h ON h.hcp_sk=f.hcp_sk\nLEFT JOIN Dim_Product p ON p.product_sk=f.product_sk\nWHERE h.hcp_sk IS NULL OR p.product_sk IS NULL\n OR (f.hcp_sk<>-1 AND f.rx_date NOT BETWEEN DATE(h.eff_start_date) AND DATE(h.eff_end_date))\nUNION ALL\nSELECT e.rx_id FROM expected e\nLEFT JOIN Fact_Rx_Sales f ON f.rx_id=e.rx_id\nLEFT JOIN Dim_HCP h ON h.hcp_sk=f.hcp_sk\nWHERE f.rx_id IS NULL OR h.hcp_id<>e.hcp_id OR h.territory_code<>e.territory OR h.tier<>e.tier\n OR (e.rx_id='RX-1011' AND f.hcp_sk<>-1);",
+    "columns": [
+      "violation"
+    ],
+    "actual": [],
+    "expected": "0 violation rows"
+  }
+]

@@ -42,4 +42,3 @@ Pipeline and validation logs use timestamp, level and message columns separated 
 ## GitHub
 
 The repository has not been published. To create a checkout from the included bundle, run `git clone repository.bundle b15-ruthik-pharma-dw-etl`. Copy `config.ini.example` to `config.ini` in the checkout. Keep the GitHub repository name lowercase and hyphenated as shown.
-

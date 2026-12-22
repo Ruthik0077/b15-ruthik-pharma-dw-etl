@@ -1,0 +1,14 @@
+2026-12-22 15:34:40 | INFO    | run_pipeline.py started at 22/12/2026 15:34:40
+2026-12-22 15:34:40 | INFO    | step_1: Read configuration and connect started
+2026-12-22 15:34:40 | ERROR   | Pipeline failed
+Traceback (most recent call last):
+  File "c:\Users\DELL\Documents\Codex\2026-12-18\e\outputs\B15_Ruthik_Pharma_CaseStudy_v1.1\src\run_pipeline.py", line 217, in <module>
+    run(args.db,args.data,args.evidence)
+  File "c:\Users\DELL\Documents\Codex\2026-12-18\e\outputs\B15_Ruthik_Pharma_CaseStudy_v1.1\src\run_pipeline.py", line 134, in run
+    db = connect(db_path,create=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Users\DELL\Documents\Codex\2026-12-18\e\outputs\B15_Ruthik_Pharma_CaseStudy_v1.1\src\db_connector.py", line 149, in connect
+    raise ValueError("Set the MySQL user in config.ini or MYSQL_USER")
+ValueError: Set the MySQL user in config.ini or MYSQL_USER
+2026-12-22 15:34:40 | INFO    | run_pipeline.py finished at 22/12/2026 15:34:40
+2026-12-22 15:34:40 | INFO    | Log file: C:\Users\DELL\Documents\Codex\2026-12-18\e\outputs\B15_Ruthik_Pharma_CaseStudy_v1.1\logs\run_pipeline_20261222_153440_483420.log

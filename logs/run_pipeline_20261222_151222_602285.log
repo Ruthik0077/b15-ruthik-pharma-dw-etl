@@ -1,0 +1,89 @@
+2026-12-22 15:12:22 | INFO    | run_pipeline.py started at 22/12/2026 15:12:22
+2026-12-22 15:12:22 | INFO    | step_1: Read configuration and connect started
+2026-12-22 15:12:23 | INFO    | step_1 completed successfully
+2026-12-22 15:12:23 | INFO    | step_2: Create and seed the database started
+2026-12-22 15:12:23 | INFO    |     01_create_tables.sql and 02_seed_control_and_defaults.sql executed
+2026-12-22 15:12:23 | INFO    | step_2 completed successfully
+2026-12-22 15:12:23 | INFO    | step_3: File-level validation started
+2026-12-22 15:12:23 | INFO    |     src_hcp_master_day1.csv
+2026-12-22 15:12:23 | INFO    |         File exists: OK
+2026-12-22 15:12:23 | INFO    |         File size: 1228 bytes: OK
+2026-12-22 15:12:23 | INFO    |         Header has all 10 required columns: OK
+2026-12-22 15:12:23 | INFO    |         File contains data rows: OK (9 rows)
+2026-12-22 15:12:23 | INFO    |     src_hcp_master_day2.csv
+2026-12-22 15:12:23 | INFO    |         File exists: OK
+2026-12-22 15:12:23 | INFO    |         File size: 1335 bytes: OK
+2026-12-22 15:12:23 | INFO    |         Header has all 10 required columns: OK
+2026-12-22 15:12:23 | INFO    |         File contains data rows: OK (10 rows)
+2026-12-22 15:12:23 | INFO    |     src_product_master.csv
+2026-12-22 15:12:23 | INFO    |         File exists: OK
+2026-12-22 15:12:23 | INFO    |         File size: 341 bytes: OK
+2026-12-22 15:12:23 | INFO    |         Header has all 6 required columns: OK
+2026-12-22 15:12:23 | INFO    |         File contains data rows: OK (5 rows)
+2026-12-22 15:12:23 | INFO    |     src_rx_sales.csv
+2026-12-22 15:12:23 | INFO    |         File exists: OK
+2026-12-22 15:12:23 | INFO    |         File size: 868 bytes: OK
+2026-12-22 15:12:23 | INFO    |         Header has all 9 required columns: OK
+2026-12-22 15:12:23 | INFO    |         File contains data rows: OK (11 rows)
+2026-12-22 15:12:23 | INFO    | step_3 completed successfully
+2026-12-22 15:12:23 | INFO    | step_4: Day 1 baseline load of Dim_HCP started
+2026-12-22 15:12:23 | INFO    |     Watermark before: created 1900-01-01 00:00:00, modified 1900-01-01 00:00:00
+2026-12-22 15:12:23 | INFO    |     9 raw rows staged, 9 cleansed, 0 rejected
+2026-12-22 15:12:23 | WARNING |     HCP-001: SKIPPED duplicate (row 1, modified 2026-12-01 09:00:00)
+2026-12-22 15:12:23 | INFO    |     HCP-001: NEW -> valid from 2026-12-01 09:00:00
+2026-12-22 15:12:23 | INFO    |     HCP-002: NEW -> valid from 2026-12-01 10:00:00
+2026-12-22 15:12:23 | INFO    |     HCP-003: NEW -> valid from 2026-12-02 11:00:00
+2026-12-22 15:12:23 | INFO    |     HCP-004: NEW -> valid from 2026-12-02 12:30:00
+2026-12-22 15:12:23 | INFO    |     HCP-005: NEW -> valid from 2026-12-03 08:45:00
+2026-12-22 15:12:23 | INFO    |     HCP-006: NEW -> valid from 2026-12-03 14:15:00
+2026-12-22 15:12:23 | INFO    |     HCP-007: NEW -> valid from 2026-12-04 09:20:00
+2026-12-22 15:12:23 | INFO    |     HCP-008: NEW -> valid from 2026-12-04 16:00:00
+2026-12-22 15:12:23 | INFO    |     Watermark after: created 2026-12-04 16:00:00, modified 2026-12-04 16:00:00
+2026-12-22 15:12:23 | INFO    |     COMMIT: 8 inserted, 0 versioned, 0 updated, 0 skipped in Dim_HCP
+2026-12-22 15:12:23 | INFO    | HCP load src_hcp_master_day1.csv: {'inserted': 8, 'versioned': 0, 'updated': 0, 'skipped': 0}
+2026-12-22 15:12:23 | INFO    | step_4 completed successfully
+2026-12-22 15:12:23 | INFO    | step_5: Day 2 incremental load of Dim_HCP started
+2026-12-22 15:12:23 | INFO    |     Watermark before: created 2026-12-04 16:00:00, modified 2026-12-04 16:00:00
+2026-12-22 15:12:23 | INFO    |     10 raw rows staged, 10 cleansed, 0 rejected
+2026-12-22 15:12:23 | INFO    |     HCP-001: CHANGED -> territory_code SOUTH-T1 -> SOUTH-T3, tier Gold -> Platinum
+2026-12-22 15:12:23 | INFO    |     HCP-002: SKIPPED -> at or below watermark
+2026-12-22 15:12:23 | INFO    |     HCP-003: CHANGED -> territory_code WEST-T1 -> WEST-T2
+2026-12-22 15:12:23 | INFO    |     HCP-004: SKIPPED -> at or below watermark
+2026-12-22 15:12:23 | INFO    |     HCP-005: SKIPPED -> at or below watermark
+2026-12-22 15:12:23 | INFO    |     HCP-006: SKIPPED -> at or below watermark
+2026-12-22 15:12:23 | INFO    |     HCP-007: SKIPPED -> at or below watermark
+2026-12-22 15:12:23 | INFO    |     HCP-008: SKIPPED -> at or below watermark
+2026-12-22 15:12:23 | INFO    |     HCP-009: NEW -> valid from 2026-12-06 00:00:00
+2026-12-22 15:12:23 | INFO    |     HCP-010: NEW -> valid from 2026-12-06 00:00:00
+2026-12-22 15:12:23 | INFO    |     Watermark after: created 2026-12-06 14:00:00, modified 2026-12-06 14:00:00
+2026-12-22 15:12:23 | INFO    |     COMMIT: 2 inserted, 2 versioned, 0 updated, 6 skipped in Dim_HCP
+2026-12-22 15:12:23 | INFO    | HCP load src_hcp_master_day2.csv: {'inserted': 2, 'versioned': 2, 'updated': 0, 'skipped': 6}
+2026-12-22 15:12:23 | INFO    | step_5 completed successfully
+2026-12-22 15:12:23 | INFO    | step_6: Dim_Product load (SCD Type 1) started
+2026-12-22 15:12:23 | INFO    |     PRD-103: rebate_pct missing, set to 0.00
+2026-12-22 15:12:23 | INFO    |     COMMIT: 5 products processed in Dim_Product
+2026-12-22 15:12:23 | INFO    | step_6 completed successfully
+2026-12-22 15:12:23 | INFO    | step_7: Fact_Rx_Sales load started
+2026-12-22 15:12:23 | INFO    |     11 sale(s) staged
+2026-12-22 15:12:23 | WARNING |     RX-1011: provider HCP-999 has no valid HCP version, hcp_sk = -1
+2026-12-22 15:12:23 | INFO    |     COMMIT: 11 Rx transactions; 1 source amount discrepancies
+2026-12-22 15:12:23 | INFO    | step_7 completed successfully
+2026-12-22 15:12:23 | INFO    | step_8: Verification started
+2026-12-22 15:12:23 | INFO    |     Dim_HCP: 13 rows, 10 active, 2 expired, 1 default member
+2026-12-22 15:12:23 | INFO    |     Dim_Product rows: 5
+2026-12-22 15:12:23 | INFO    |     Fact_Rx_Sales rows: 11
+2026-12-22 15:12:23 | INFO    |     Sales with unknown provider: 1
+2026-12-22 15:12:23 | INFO    | step_8 completed successfully
+2026-12-22 15:12:23 | INFO    | ==================================================
+2026-12-22 15:12:23 | INFO    | ETL PIPELINE EXECUTION SUMMARY
+2026-12-22 15:12:23 | INFO    |     Source files validated: 4
+2026-12-22 15:12:23 | INFO    |     Source rows found: 35
+2026-12-22 15:12:23 | INFO    |     HCP new providers: 10
+2026-12-22 15:12:23 | INFO    |     HCP versions expired / added: 2 / 2
+2026-12-22 15:12:23 | INFO    |     Products processed: 5
+2026-12-22 15:12:23 | INFO    |     Sales processed: 11
+2026-12-22 15:12:23 | INFO    |     Status: SUCCESS
+2026-12-22 15:12:23 | INFO    | Pipeline complete {'executed_at_utc': '2026-12-22T09:42:23.535359+00:00', 'baseline': {'inserted': 8, 'versioned': 0, 'updated': 0, 'skipped': 0}, 'day2': {'inserted': 2, 'versioned': 2, 'updated': 0, 'skipped': 6}, 'products': 5, 'facts': 11}
+2026-12-22 15:12:23 | INFO    |     MySQL connection closed
+2026-12-22 15:12:23 | INFO    | run_pipeline.py finished at 22/12/2026 15:12:23
+2026-12-22 15:12:23 | INFO    | Log file: C:\Users\DELL\Documents\Codex\2026-12-18\e\outputs\B15_Ruthik_Pharma_CaseStudy_v1.1\logs\run_pipeline_20261222_151222_602285.log

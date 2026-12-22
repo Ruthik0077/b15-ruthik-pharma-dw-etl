@@ -1,0 +1,7 @@
+2026-12-22 15:12:24 | INFO    | D1 PASS: 9 baseline rows; 13 final HCP rows: 10 active, 2 expired, 1 unknown; 5 products
+2026-12-22 15:12:24 | INFO    | D2 PASS: Exact territory/status distribution for the supplied source files
+2026-12-22 15:12:24 | INFO    | D3 PASS: No duplicate active provider IDs
+2026-12-22 15:12:24 | INFO    | D4 PASS: Three expected cleansed current provider records
+2026-12-22 15:12:24 | INFO    | D5 PASS: No mandatory-field or format violations
+2026-12-22 15:12:24 | INFO    | F1 PASS: Band totals match independent CSV-derived calculations
+2026-12-22 15:12:24 | INFO    | F2 PASS: No orphan FKs or invalid date matches; specified Rx mappings correct

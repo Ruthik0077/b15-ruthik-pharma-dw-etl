@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+run/
+.env
+config.ini
+logs/
+repository.bundle

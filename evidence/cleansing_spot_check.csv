@@ -1,0 +1,19 @@
+hcp_id,field,day1_source,current_target,note
+HCP-001,full_name,dr. anil sharma,Dr. Anil Sharma,Cleansed current value
+HCP-001,specialty,CARDIOLOGY,CARDIOLOGY,Cleansed current value
+HCP-001,clinic_city,Chennai,Chennai,Cleansed current value
+HCP-001,territory_code,SOUTH-T1,SOUTH-T3,Day 2 realignment and cleansing
+HCP-001,tier,Gold,Platinum,Day 2 realignment and cleansing
+HCP-001,email,anil.sharma@hospital.com,anil.sharma@hospital.com,Cleansed current value
+HCP-002,full_name,DR. PRIYA   NAIR,Dr. Priya Nair,Cleansed current value
+HCP-002,specialty,Oncology,ONCOLOGY,Cleansed current value
+HCP-002,clinic_city,bengaluru,Bengaluru,Cleansed current value
+HCP-002,territory_code,SOUTH-T2,SOUTH-T2,Cleansed current value
+HCP-002,tier,,Standard,Cleansed current value
+HCP-002,email,,not_provided@unknown.com,Cleansed current value
+HCP-004,full_name,Dr. Kavita Iyer,Dr. Kavita Iyer,Cleansed current value
+HCP-004,specialty,Pulmonology,PULMONOLOGY,Cleansed current value
+HCP-004,clinic_city,hyderabad,Hyderabad,Cleansed current value
+HCP-004,territory_code,,UNASSIGNED,Cleansed current value
+HCP-004,tier,Bronze,Bronze,Cleansed current value
+HCP-004,email,kavita.iyer@clinic.in,kavita.iyer@clinic.in,Cleansed current value
